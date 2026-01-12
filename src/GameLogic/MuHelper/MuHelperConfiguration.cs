@@ -33,7 +33,7 @@ public class MuHelperConfiguration
     /// <summary>
     /// Gets or sets the minimum character level.
     /// </summary>
-    public int MinLevel { get; set; } = 1;
+    public int MinLevel { get; set; } = 1; // Alterado para permitir desde nivel 1
 
     /// <summary>
     /// Gets or sets the maximum character level.

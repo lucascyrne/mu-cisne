@@ -189,14 +189,22 @@ public class DefaultTcpGameServerListener : IGameServerListener
 
     private async ValueTask OnPlayerConnectedAsync(Player player)
     {
-        var eventHandler = this.PlayerConnected;
-        if (eventHandler != null)
+        try
         {
-            await eventHandler(new PlayerConnectedEventArgs(player)).ConfigureAwait(false);
+            var eventHandler = this.PlayerConnected;
+            if (eventHandler != null)
+            {
+                await eventHandler(new PlayerConnectedEventArgs(player)).ConfigureAwait(false);
+            }
+            else
+            {
+                this.Log(l => l.LogError($"Event {nameof(this.PlayerConnected)} was not handled."));
+            }
         }
-        else
+        catch (Exception ex)
         {
-            this.Log(l => l.LogError($"Event {nameof(this.PlayerConnected)} was not handled."));
+            this.Log(l => l.LogError(ex, "Error during player connection handling"));
+            throw;
         }
 
         this._stateObserver.CurrentConnectionsChanged(this._gameContext.Id, this._gameContext.PlayerCount);

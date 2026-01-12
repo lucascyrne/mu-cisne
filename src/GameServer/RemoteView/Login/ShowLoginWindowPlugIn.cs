@@ -5,6 +5,7 @@
 namespace MUnique.OpenMU.GameServer.RemoteView.Login;
 
 using System.Runtime.InteropServices;
+using Microsoft.Extensions.Logging;
 using MUnique.OpenMU.GameLogic.Views;
 using MUnique.OpenMU.GameLogic.Views.Login;
 using MUnique.OpenMU.Network;
@@ -19,6 +20,7 @@ using MUnique.OpenMU.PlugIns;
 public class ShowLoginWindowPlugIn : IShowLoginWindowPlugIn
 {
     private readonly RemotePlayer _player;
+    private readonly ILogger<ShowLoginWindowPlugIn>? _logger;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="ShowLoginWindowPlugIn"/> class.
@@ -27,6 +29,7 @@ public class ShowLoginWindowPlugIn : IShowLoginWindowPlugIn
     public ShowLoginWindowPlugIn(RemotePlayer player)
     {
         this._player = player;
+        this._logger = player.GameServerContext.LoggerFactory.CreateLogger<ShowLoginWindowPlugIn>();
     }
 
     /// <inheritdoc/>
@@ -38,20 +41,36 @@ public class ShowLoginWindowPlugIn : IShowLoginWindowPlugIn
             return;
         }
 
-        int Write()
+        try
         {
-            var size = GameServerEnteredRef.Length;
-            var span = connection.Output.GetSpan(size)[..size];
-            var packet = new GameServerEnteredRef(span)
+            int Write()
             {
-                PlayerId = ViewExtensions.ConstantPlayerId,
-            };
+                var size = GameServerEnteredRef.Length;
+                var span = connection.Output.GetSpan(size)[..size];
+                var packet = new GameServerEnteredRef(span)
+                {
+                    PlayerId = ViewExtensions.ConstantPlayerId,
+                };
 
-            ClientVersionResolver.Resolve(this._player.ClientVersion).CopyTo(packet.Version);
+                var versionBytes = ClientVersionResolver.Resolve(this._player.ClientVersion);
+                if (versionBytes.Length >= 5)
+                {
+                    versionBytes.CopyTo(packet.Version);
+                }
+                else
+                {
+                    this._logger?.LogWarning("Client version bytes not properly configured for {clientVersion}", this._player.ClientVersion);
+                }
 
-            return size;
+                return size;
+            }
+
+            await connection.SendAsync(Write).ConfigureAwait(false);
         }
-
-        await connection.SendAsync(Write).ConfigureAwait(false);
+        catch (Exception ex)
+        {
+            this._logger?.LogError(ex, "Error sending login window packet");
+            throw;
+        }
     }
 }

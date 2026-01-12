@@ -35,7 +35,7 @@ internal class ItemHelper
     /// <param name="itemSlot">The item slot.</param>
     /// <param name="learnableId">The learnable identifier.</param>
     /// <returns>The orb.</returns>
-    public Item CreateOrb(byte itemSlot, byte learnableId)
+    public Item CreateOrb(byte itemSlot, short learnableId)
     {
         return this.CreateLearnable(itemSlot, learnableId, ItemGroups.Orbs);
     }
@@ -59,7 +59,7 @@ internal class ItemHelper
     /// <param name="itemSlot">The item slot.</param>
     /// <param name="learnableId">The learnable identifier.</param>
     /// <returns>The scroll.</returns>
-    public Item CreateScroll(byte itemSlot, byte learnableId)
+    public Item CreateScroll(byte itemSlot, short learnableId)
     {
         return this.CreateLearnable(itemSlot, learnableId, ItemGroups.Scrolls);
     }
@@ -71,10 +71,18 @@ internal class ItemHelper
     /// <param name="learnableId">The learnable identifier.</param>
     /// <param name="group">The group.</param>
     /// <returns>The learnable.</returns>
-    public Item CreateLearnable(byte itemSlot, byte learnableId, ItemGroups group)
+    public Item CreateLearnable(byte itemSlot, short learnableId, ItemGroups group)
     {
         var item = this._context.CreateNew<Item>();
-        item.Definition = this._gameConfiguration.Items.First(def => def.Group == (byte)group && def.Number == learnableId);
+        var itemDefinition = this._gameConfiguration.Items.FirstOrDefault(def => def.Group == (byte)group && def.Number == learnableId);
+        
+        if (itemDefinition is null)
+        {
+            throw new InvalidOperationException($"Learnable item definition not found: Group={(byte)group}, Number={learnableId}. " +
+                $"Available items in group {(byte)group}: {string.Join(", ", this._gameConfiguration.Items.Where(i => i.Group == (byte)group).Select(i => i.Number))}");
+        }
+
+        item.Definition = itemDefinition;
         item.ItemSlot = itemSlot;
         item.Durability = 1;
 
@@ -89,10 +97,18 @@ internal class ItemHelper
     /// <param name="stackSize">Size of the stack.</param>
     /// <param name="level">The level.</param>
     /// <returns>The potion.</returns>
-    public Item CreatePotion(byte itemSlot, byte potionId, byte stackSize, byte level)
+    public Item CreatePotion(byte itemSlot, short potionId, byte stackSize, byte level)
     {
         var item = this._context.CreateNew<Item>();
-        item.Definition = this._gameConfiguration.Items.First(def => def.Group == 14 && def.Number == potionId);
+        var itemDefinition = this._gameConfiguration.Items.FirstOrDefault(def => def.Group == 14 && def.Number == potionId);
+        
+        if (itemDefinition is null)
+        {
+            throw new InvalidOperationException($"Potion definition not found: Group=14, Number={potionId}. " +
+                $"Available potions: {string.Join(", ", this._gameConfiguration.Items.Where(i => i.Group == 14).Select(i => i.Number))}");
+        }
+
+        item.Definition = itemDefinition;
         item.ItemSlot = itemSlot;
         item.Durability = stackSize;
         item.Level = level;
@@ -109,10 +125,18 @@ internal class ItemHelper
     /// <param name="stackSize">Size of the stak.</param>
     /// <param name="level">The level.</param>
     /// <returns>The created item.</returns>
-    public Item CreateItem(byte itemSlot, byte itemId, byte itemGroup, byte stackSize, byte level)
+    public Item CreateItem(byte itemSlot, short itemId, byte itemGroup, byte stackSize, byte level)
     {
         var item = this._context.CreateNew<Item>();
-        item.Definition = this._gameConfiguration.Items.First(def => def.Group == itemGroup && def.Number == itemId);
+        var itemDefinition = this._gameConfiguration.Items.FirstOrDefault(def => def.Group == itemGroup && def.Number == itemId);
+        
+        if (itemDefinition is null)
+        {
+            throw new InvalidOperationException($"Item definition not found: Group={itemGroup}, Number={itemId}. " +
+                $"Available items in group {itemGroup}: {string.Join(", ", this._gameConfiguration.Items.Where(i => i.Group == itemGroup).Select(i => i.Number))}");
+        }
+
+        item.Definition = itemDefinition;
         item.ItemSlot = itemSlot;
         item.Durability = stackSize;
         item.Level = level;
@@ -131,7 +155,7 @@ internal class ItemHelper
     /// <param name="optionLevel">The option level.</param>
     /// <param name="luck">if set to <c>true</c>, the item has luck option.</param>
     /// <returns>The created armor set item.</returns>
-    public Item CreateSetItem(byte itemSlot, byte setNumber, ItemGroups group, AttributeDefinition? targetExcellentOption = null, byte level = 0, byte optionLevel = 0, bool luck = false)
+    public Item CreateSetItem(byte itemSlot, short setNumber, ItemGroups group, AttributeDefinition? targetExcellentOption = null, byte level = 0, byte optionLevel = 0, bool luck = false)
     {
         return this.CreateEquippableItem(itemSlot, group, setNumber, level, optionLevel, luck, targetExcellentOption);
     }
@@ -147,7 +171,7 @@ internal class ItemHelper
     /// <param name="optionLevel">The option level.</param>
     /// <param name="luck">if set to <c>true</c>, the item has luck option.</param>
     /// <returns>The created shield.</returns>
-    public Item CreateShield(byte itemSlot, byte setNumber, bool skill, AttributeDefinition? targetExcellentOption = null, byte level = 0, byte optionLevel = 0, bool luck = false)
+    public Item CreateShield(byte itemSlot, short setNumber, bool skill, AttributeDefinition? targetExcellentOption = null, byte level = 0, byte optionLevel = 0, bool luck = false)
     {
         var item = this.CreateEquippableItem(itemSlot, ItemGroups.Shields, setNumber, level, optionLevel, luck, targetExcellentOption);
         item.HasSkill = skill;
@@ -165,10 +189,18 @@ internal class ItemHelper
     /// <param name="luck">if set to <c>true</c>, the item has luck option.</param>
     /// <param name="targetExcellentOption">The target excellent option.</param>
     /// <returns>The created item.</returns>
-    public Item CreateEquippableItem(byte itemSlot, ItemGroups group, byte number, byte level, byte optionLevel, bool luck, AttributeDefinition? targetExcellentOption)
+    public Item CreateEquippableItem(byte itemSlot, ItemGroups group, short number, byte level, byte optionLevel, bool luck, AttributeDefinition? targetExcellentOption)
     {
         var item = this._context.CreateNew<Item>();
-        item.Definition = this._gameConfiguration.Items.First(def => def.Group == (byte)group && def.Number == number);
+        var itemDefinition = this._gameConfiguration.Items.FirstOrDefault(def => def.Group == (byte)group && def.Number == number);
+        
+        if (itemDefinition is null)
+        {
+            throw new InvalidOperationException($"Equippable item definition not found: Group={(byte)group}, Number={number}. " +
+                $"Available items in group {(byte)group}: {string.Join(", ", this._gameConfiguration.Items.Where(i => i.Group == (byte)group).Select(i => i.Number))}");
+        }
+
+        item.Definition = itemDefinition;
         item.Durability = item.Definition.Durability;
         item.ItemSlot = itemSlot;
         item.Level = level;
@@ -183,18 +215,26 @@ internal class ItemHelper
         if (optionLevel > 0)
         {
             var optionLink = this._context.CreateNew<ItemOptionLink>();
-            optionLink.ItemOption = item.Definition.PossibleItemOptions.SelectMany(o => o.PossibleOptions)
-                .First(o => o.OptionType == ItemOptionTypes.Option);
-            optionLink.Level = optionLevel;
-            item.ItemOptions.Add(optionLink);
+            var optionItem = item.Definition.PossibleItemOptions.SelectMany(o => o.PossibleOptions)
+                .FirstOrDefault(o => o.OptionType == ItemOptionTypes.Option);
+            if (optionItem != null)
+            {
+                optionLink.ItemOption = optionItem;
+                optionLink.Level = optionLevel;
+                item.ItemOptions.Add(optionLink);
+            }
         }
 
         if (luck)
         {
             var optionLink = this._context.CreateNew<ItemOptionLink>();
-            optionLink.ItemOption = item.Definition.PossibleItemOptions.SelectMany(o => o.PossibleOptions)
-                .First(o => o.OptionType == ItemOptionTypes.Luck);
-            item.ItemOptions.Add(optionLink);
+            var luckOption = item.Definition.PossibleItemOptions.SelectMany(o => o.PossibleOptions)
+                .FirstOrDefault(o => o.OptionType == ItemOptionTypes.Luck);
+            if (luckOption != null)
+            {
+                optionLink.ItemOption = luckOption;
+                item.ItemOptions.Add(optionLink);
+            }
         }
 
         return item;
@@ -212,7 +252,7 @@ internal class ItemHelper
     /// <param name="skill">if set to <c>true</c>, the item has skill.</param>
     /// <param name="targetExcellentOption">The target excellent option.</param>
     /// <returns>The created weapon.</returns>
-    public Item CreateWeapon(byte itemSlot, ItemGroups group, byte number, byte level, byte optionLevel, bool luck, bool skill, AttributeDefinition? targetExcellentOption)
+    public Item CreateWeapon(byte itemSlot, ItemGroups group, short number, byte level, byte optionLevel, bool luck, bool skill, AttributeDefinition? targetExcellentOption)
     {
         var weapon = this.CreateEquippableItem(itemSlot, group, number, level, optionLevel, luck, targetExcellentOption);
         weapon.HasSkill = skill;
@@ -228,6 +268,6 @@ internal class ItemHelper
 
         return item.Definition!.PossibleItemOptions.SelectMany(o => o.PossibleOptions)
             .Where(o => o.OptionType == ItemOptionTypes.Excellent)
-            .First(o => o.PowerUpDefinition?.TargetAttribute == targetExcellentOption);
+            .FirstOrDefault(o => o.PowerUpDefinition?.TargetAttribute == targetExcellentOption);
     }
 }

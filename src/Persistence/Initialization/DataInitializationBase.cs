@@ -141,6 +141,12 @@ public abstract class DataInitializationBase : IDataInitializationPlugIn
                 this.CreateDefaultPlugInConfiguration(plugInType, plugInConfiguration, referenceHandler);
             }
 
+            // MU Helper should always be active by default
+            if (plugInType.Name == "MuHelperFeaturePlugIn")
+            {
+                plugInConfiguration.IsActive = true;
+            }
+
             if (plugInType == typeof(BlessJewelConsumeHandlerPlugIn))
             {
                 var config = new BlessJewelConsumeHandlerPlugInConfiguration

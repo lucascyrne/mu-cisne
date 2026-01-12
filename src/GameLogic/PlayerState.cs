@@ -50,6 +50,7 @@ public static class PlayerState
             {
                 Disconnected,
                 EnteredWorld,
+                Dead,
             },
         };
         EnteredWorld.PossibleTransitions.Add(NpcDialogOpened);

@@ -20,14 +20,6 @@ public class ChangeMuHelperStateAction
     /// <param name="status">status to be set.</param>
     public async ValueTask ChangeHelperStateAsync(Player player, MuHelperStatus status)
     {
-        var configuration = player.GameContext.FeaturePlugIns.GetPlugIn<MuHelperFeaturePlugIn>()?.Configuration;
-
-        if (configuration is null)
-        {
-            await player.InvokeViewPlugInAsync<IShowMessagePlugIn>(p => p.ShowMessageAsync("MU Helper is disabled", MessageType.BlueNormal)).ConfigureAwait(false);
-            return;
-        }
-
         switch (status)
         {
             case MuHelperStatus.Enabled:

@@ -968,8 +968,9 @@ internal partial class NpcInitialization : Version095d.NpcInitialization
             var def = this.Context.CreateNew<MonsterDefinition>();
             def.Number = 568;
             def.Designation = "Wandering Merchant Zyro";
-            def.NpcWindow = NpcWindow.NpcDialog;
+            def.NpcWindow = NpcWindow.Merchant;
             def.ObjectKind = NpcObjectKind.PassiveNpc;
+            def.MerchantStore = this.CreateWanderingMerchantZyroStore((short)def.Number);
             def.SetGuid(def.Number);
             this.GameConfiguration.Monsters.Add(def);
         }
@@ -1071,6 +1072,83 @@ internal partial class NpcInitialization : Version095d.NpcInitialization
             def.ObjectKind = NpcObjectKind.Statue;
             def.SetGuid(def.Number);
             this.GameConfiguration.Monsters.Add(def);
+        }
+
+        {
+            var def = this.Context.CreateNew<MonsterDefinition>();
+            def.Number = 252;
+            def.Designation = "Premium Free Merchant";
+            def.NpcWindow = NpcWindow.Merchant;
+            def.ObjectKind = NpcObjectKind.PassiveNpc;
+            def.MerchantStore = this.CreatePremiumFreeShopStore((short)def.Number);
+            this.GameConfiguration.Monsters.Add(def);
+            def.SetGuid(def.Number);
+        }
+
+        {
+            var def = this.Context.CreateNew<MonsterDefinition>();
+            def.Number = 258;
+            def.Designation = "Premium Cash Merchant";
+            def.NpcWindow = NpcWindow.Merchant;
+            def.ObjectKind = NpcObjectKind.PassiveNpc;
+            def.MerchantStore = this.CreatePremiumCashStore((short)def.Number);
+            this.GameConfiguration.Monsters.Add(def);
+            def.SetGuid(def.Number);
+        }
+
+        {
+            var def = this.Context.CreateNew<MonsterDefinition>();
+            def.Number = 373;
+            def.Designation = "Progression Merchant";
+            def.NpcWindow = NpcWindow.Merchant;
+            def.ObjectKind = NpcObjectKind.PassiveNpc;
+            def.MerchantStore = this.CreateEconomyStore((short)def.Number);
+            this.GameConfiguration.Monsters.Add(def);
+            def.SetGuid(def.Number);
+        }
+
+        {
+            var def = this.Context.CreateNew<MonsterDefinition>();
+            def.Number = 374;
+            def.Designation = "Wings Merchant";
+            def.NpcWindow = NpcWindow.Merchant;
+            def.ObjectKind = NpcObjectKind.PassiveNpc;
+            def.MerchantStore = this.CreateWingsStore((short)def.Number);
+            this.GameConfiguration.Monsters.Add(def);
+            def.SetGuid(def.Number);
+        }
+
+        // Validação: Verificar IDs duplicadas
+        this.ValidateDuplicateMonsterNumbers();
+    }
+
+    /// <summary>
+    /// Valida se há MonsterDefinitions com números duplicados (causa Bull Fighter bug crítico).
+    /// </summary>
+    private void ValidateDuplicateMonsterNumbers()
+    {
+        var duplicateGroups = this.GameConfiguration.Monsters
+            .GroupBy(m => m.Number)
+            .Where(g => g.Count() > 1)
+            .ToList();
+
+        if (duplicateGroups.Any())
+        {
+            var errorMessage = new System.Text.StringBuilder();
+            errorMessage.AppendLine("CRITICAL ERROR: Duplicate MonsterDefinition.Number detected!");
+            errorMessage.AppendLine("This causes the NpcDictionary to have conflicting entries and will display wrong NPC names.");
+            errorMessage.AppendLine();
+
+            foreach (var group in duplicateGroups)
+            {
+                errorMessage.AppendLine($"Number {group.Key} defined {group.Count()} times:");
+                foreach (var monster in group)
+                {
+                    errorMessage.AppendLine($"  - {monster.Designation}");
+                }
+            }
+
+            throw new InvalidOperationException(errorMessage.ToString());
         }
     }
 }

@@ -120,7 +120,7 @@ public class AddItemDropGroupForJewelsUpdate075 : UpdatePlugInBase
             jewelsDropItemGroup.SetGuid(dropId);
         }
 
-        jewelsDropItemGroup.Chance = 0.001;
+        jewelsDropItemGroup.Chance = 0.005;
         jewelsDropItemGroup.ItemType = SpecialItemType.RandomItem;
         jewelsDropItemGroup.Description = name;
         gameConfiguration.DropItemGroups.Add(jewelsDropItemGroup);

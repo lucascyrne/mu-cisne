@@ -63,6 +63,9 @@ public partial class MainForm : Form
             launcher.LaunchClient();
 
             this.SaveCurrentOptions();
+            
+            // Keep launcher open to allow multiple instances
+            // this.Close(); // Removed to support multi-instance launching
         }
         catch (UnauthorizedAccessException)
         {

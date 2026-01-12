@@ -48,7 +48,15 @@ public static class ClientVersionResolver
     /// <returns>The default version bytes for the specified <see cref="ClientVersion"/>.</returns>
     public static byte[] Resolve(ClientVersion version)
     {
-        return VersionBytes[version];
+        if (VersionBytes.TryGetValue(version, out var versionBytes))
+        {
+            return versionBytes;
+        }
+
+        // Fallback to default version if not found
+        return VersionBytes.TryGetValue(DefaultVersion, out var defaultBytes)
+            ? defaultBytes
+            : Array.Empty<byte>();
     }
 
     /// <summary>

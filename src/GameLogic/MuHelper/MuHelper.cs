@@ -43,7 +43,17 @@ public class MuHelper : AsyncDisposable
     public MuHelper(Player player)
     {
         this._player = player;
-        this._configuration = this._player.GameContext.FeaturePlugIns.GetPlugIn<MuHelperFeaturePlugIn>()?.Configuration ?? new MuHelperConfiguration();
+        var pluginConfig = this._player.GameContext.FeaturePlugIns.GetPlugIn<MuHelperFeaturePlugIn>()?.Configuration;
+        
+        // Use plugin configuration if available, otherwise use default with MinLevel = 1
+        if (pluginConfig is not null)
+        {
+            this._configuration = pluginConfig;
+        }
+        else
+        {
+            this._configuration = new MuHelperConfiguration { MinLevel = 1 };
+        }
     }
 
     /// <summary>

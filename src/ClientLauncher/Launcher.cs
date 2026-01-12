@@ -77,9 +77,11 @@ public class Launcher : ILauncher
         }
 
         var info = new DirectoryInfo(this.MainExePath!);
+        var clientDirectory = info.Parent!.FullName;
+        
         var startInfo = new ProcessStartInfo(this.MainExePath, ["connect", $"/u{ipAddress}", $"/p{this.HostPort}"])
         {
-            WorkingDirectory = info.Parent!.FullName,
+            WorkingDirectory = clientDirectory,
             UseShellExecute = true,
             Verb = "open",
         };

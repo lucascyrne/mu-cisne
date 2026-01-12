@@ -91,7 +91,7 @@ public class Potions : InitializerBase
         apple.DropsFromMonsters = true;
         apple.DropLevel = 1;
         apple.MaximumItemLevel = 1;
-        apple.Durability = 3;
+        apple.Durability = 100;
         apple.Value = 5;
         apple.Width = 1;
         apple.Height = 1;
@@ -112,7 +112,7 @@ public class Potions : InitializerBase
         potion.DropsFromMonsters = true;
         potion.MaximumItemLevel = 1;
         potion.DropLevel = 10;
-        potion.Durability = 3;
+        potion.Durability = 100;
         potion.Value = 10;
         potion.Width = 1;
         potion.Height = 1;
@@ -133,7 +133,7 @@ public class Potions : InitializerBase
         potion.DropsFromMonsters = true;
         potion.MaximumItemLevel = 1;
         potion.DropLevel = 25;
-        potion.Durability = 3;
+        potion.Durability = 100;
         potion.Value = 20;
         potion.Width = 1;
         potion.Height = 1;
@@ -154,7 +154,7 @@ public class Potions : InitializerBase
         potion.DropsFromMonsters = true;
         potion.MaximumItemLevel = 1;
         potion.DropLevel = 40;
-        potion.Durability = 3;
+        potion.Durability = 100;
         potion.Value = 30;
         potion.Width = 1;
         potion.Height = 1;
@@ -175,7 +175,7 @@ public class Potions : InitializerBase
         potion.DropsFromMonsters = true;
         potion.MaximumItemLevel = 1;
         potion.DropLevel = 10;
-        potion.Durability = 3;
+        potion.Durability = 100;
         potion.Value = 10;
         potion.Width = 1;
         potion.Height = 1;
@@ -196,7 +196,7 @@ public class Potions : InitializerBase
         potion.DropsFromMonsters = true;
         potion.MaximumItemLevel = 1;
         potion.DropLevel = 25;
-        potion.Durability = 3;
+        potion.Durability = 100;
         potion.Value = 20;
         potion.Width = 1;
         potion.Height = 1;
@@ -217,7 +217,7 @@ public class Potions : InitializerBase
         potion.DropsFromMonsters = true;
         potion.MaximumItemLevel = 1;
         potion.DropLevel = 40;
-        potion.Durability = 3;
+        potion.Durability = 100;
         potion.Value = 30;
         potion.Width = 1;
         potion.Height = 1;
@@ -237,7 +237,7 @@ public class Potions : InitializerBase
         potion.Group = 14;
         potion.DropsFromMonsters = true;
         potion.DropLevel = 50;
-        potion.Durability = 3;
+        potion.Durability = 100;
         potion.Width = 1;
         potion.Height = 1;
         potion.SetGuid(potion.Group, potion.Number);
@@ -256,7 +256,7 @@ public class Potions : InitializerBase
         potion.Group = 14;
         potion.DropsFromMonsters = false;
         potion.DropLevel = 80;
-        potion.Durability = 3;
+        potion.Durability = 100;
         potion.Width = 1;
         potion.Height = 1;
         potion.SetGuid(potion.Group, potion.Number);
@@ -275,7 +275,7 @@ public class Potions : InitializerBase
         potion.Group = 14;
         potion.DropsFromMonsters = false;
         potion.DropLevel = 100;
-        potion.Durability = 3;
+        potion.Durability = 100;
         potion.Width = 1;
         potion.Height = 1;
         potion.SetGuid(potion.Group, potion.Number);
@@ -295,7 +295,7 @@ public class Potions : InitializerBase
         potion.DropsFromMonsters = true;
         potion.DropLevel = 68;
         potion.Value = 20;
-        potion.Durability = 3;
+        potion.Durability = 100;
         potion.Width = 1;
         potion.Height = 1;
         potion.SetGuid(potion.Group, potion.Number);
@@ -315,7 +315,7 @@ public class Potions : InitializerBase
         potion.DropsFromMonsters = true;
         potion.DropLevel = 96;
         potion.Value = 40;
-        potion.Durability = 3;
+        potion.Durability = 100;
         potion.Width = 1;
         potion.Height = 1;
         potion.SetGuid(potion.Group, potion.Number);
@@ -335,7 +335,7 @@ public class Potions : InitializerBase
         potion.DropsFromMonsters = true;
         potion.DropLevel = 118;
         potion.Value = 60;
-        potion.Durability = 3;
+        potion.Durability = 100;
         potion.Width = 1;
         potion.Height = 1;
         potion.SetGuid(potion.Group, potion.Number);
@@ -354,7 +354,7 @@ public class Potions : InitializerBase
         potion.Group = 14;
         potion.DropsFromMonsters = true;
         potion.DropLevel = 10;
-        potion.Durability = 3;
+        potion.Durability = 100;
         potion.Value = 10;
         potion.Width = 1;
         potion.Height = 1;

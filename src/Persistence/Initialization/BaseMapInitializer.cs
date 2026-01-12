@@ -62,7 +62,31 @@ internal abstract class BaseMapInitializer : IMapInitializer
     /// <summary>
     /// Gets the NPC dictionary.
     /// </summary>
-    protected Dictionary<short, MonsterDefinition> NpcDictionary => this._npcDictionary ??= this.GameConfiguration.Monsters.ToDictionary(npc => npc.Number, npc => npc);
+    protected Dictionary<short, MonsterDefinition> NpcDictionary
+    {
+        get
+        {
+            if (this._npcDictionary != null)
+            {
+                return this._npcDictionary;
+            }
+
+            // Verificar duplicatas de MonsterDefinition.Number
+            var allMonsters = this.GameConfiguration.Monsters.ToList();
+            var groupedByNumber = allMonsters.GroupBy(m => m.Number).Where(g => g.Count() > 1).ToList();
+
+            if (groupedByNumber.Any())
+            {
+                var duplicateList = string.Join("; ", groupedByNumber.Select(g => $"Number={g.Key}: {string.Join(", ", g.Select(m => m.Designation))}"));
+                throw new InvalidOperationException(
+                    $"Duplicate MonsterDefinition.Number found in GameConfiguration.Monsters! This causes NpcDictionary conflicts and incorrect NPC behavior. " +
+                    $"Duplicates: {duplicateList}");
+            }
+
+            this._npcDictionary = allMonsters.ToDictionary(npc => npc.Number, npc => npc);
+            return this._npcDictionary;
+        }
+    }
 
     /// <summary>
     /// Gets the map number which will be set as <see cref="GameMapDefinition.Number"/>.

@@ -4,6 +4,7 @@
 
 namespace MUnique.OpenMU.GameServer.RemoteView.NPC;
 
+using System.Linq;
 using System.Runtime.InteropServices;
 using Microsoft.Extensions.Logging;
 using MUnique.OpenMU.DataModel.Entities;
@@ -51,7 +52,7 @@ public class ShowMerchantStoreItemListPlugIn : IShowMerchantStoreItemListPlugIn
             int headerSize = StoreItemListRef.GetRequiredSize(0, 0);
             int actualSize = headerSize;
             int i = 0;
-            foreach (var item in storeItems)
+            foreach (var item in storeItems.OrderBy(i => i.ItemSlot))
             {
                 if (item.Definition is null)
                 {

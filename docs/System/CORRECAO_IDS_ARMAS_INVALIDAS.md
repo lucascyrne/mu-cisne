@@ -36,3 +36,5 @@ A causa era o uso de **IDs de armas que não existem** nas definições de itens
 ## Próximo Passo
 Recompilar o banco de dados e testar a conexão do cliente.
 
+
+
